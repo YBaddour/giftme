@@ -17,7 +17,9 @@ const PORT = process.env.PORT || 3000;
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
+  host: process.env.PGHOST, // ensures IPv4 is used
 });
+
 
 // Optional: test connection
 pool.query("SELECT NOW()", (err, res) => {
