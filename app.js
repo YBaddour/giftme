@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
-  host: process.env.PGHOST, // ensures IPv4 is used
+  host: process.env.PGHOST, // ensures IPv4 is used.
 });
 
 
@@ -95,6 +95,11 @@ async function createTables() {
   `);
 }
 createTables();
+
+// Redirect root to login
+app.get("/", (req, res) => {
+  res.redirect("/login");
+});
 
 
 
