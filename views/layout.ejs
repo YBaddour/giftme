@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+    header { background: #0077cc; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main { background: white; padding: 20px; border-radius: 5px; margin: 20px auto; max-width: 1000px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #0077cc; color: white; }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    .active { background-color: #d4edda; }  /* light green */
+    .inactive { background-color: #f8d7da; } /* light red */
+    input, select { padding: 8px; font-size: 14px; margin-bottom: 10px; }
+    button { padding: 8px 15px; font-size: 14px; cursor: pointer; background: #0077cc; color: white; border: none; border-radius: 3px; }
+    button:hover { background: #005fa3; }
+    .tab-buttons { margin-bottom: 20px; }
+    .tab-buttons button { margin-right: 10px; font-size: 16px; }
+    .tab-buttons button span { font-weight: bold; margin-right: 5px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <% if (role !== 'guest') { %>
+    <div>Logged in as: <%= user %> (<%= role %>)</div>
+    <div>
+      <a href="/logout">Logout</a>
+    </div>
+  <% } %>
+</header>
+
+<main>
+  <% if(role === 'admin') { %>
+    <div class="tab-buttons">
+      <form action="/admin/cards/new" method="get" style="display:inline;">
+        <button type="submit"><span>+</span> Create New Card</button>
+      </form>
+      <form action="/admin/staff/new" method="get" style="display:inline;">
+        <button type="submit"><span>+</span> Add New Business / Staff</button>
+      </form>
+      <form action="/history" method="get" style="display:inline;">
+        <button type="submit">Transaction History</button>
+      </form>
+      <form action="/cards" method="get" style="display:inline;">
+        <button type="submit">Cards</button>
+      </form>
+      <form action="/accounts" method="get" style="display:inline;">
+        <button type="submit">Users</button>
+      </form>
+    </div>
+  <% } %>
+
+  <%- body %>
+</main>
+
+</body>
+</html>
